@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+:root {
+  --pr-void: #09080D;
+  --pr-purple: #171321;
+  --pr-royal: #493477;
+  --pr-crimson: #711E36;
+  --pr-crimson-bright: #B83254;
+  --pr-silver: #A7A2B5;
+  --pr-bone: #EAE6F3;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--pr-void);
+    color: var(--pr-bone);
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display-ar {
+  font-family: 'Amiri', 'Cairo', serif;
+}
+
+.font-display-en {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-canvas {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes title-pan {
+  0% {
+    transform: scale(1.06) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.5%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-title-pan {
+  animation: title-pan 28s ease-in-out infinite;
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtle-float 4s ease-in-out infinite;
+}
+
+/* AtmosphericParticles GPU-composited animations */
+@keyframes pr-spray-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-56px, -48px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes pr-magic-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(18px, -36px, 0) scale(1.15);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-12px, -82px, 0) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes pr-fog-wisp {
+  0% {
+    transform: translate3d(-12%, 0, 0) scaleX(1);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(8%, -6px, 0) scaleX(1.08);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0) scaleX(1);
+    opacity: 0.14;
+  }
+}
+
+.animate-pr-spray {
+  animation: pr-spray-drift linear infinite;
+}
+
+.animate-pr-magic {
+  animation: pr-magic-float ease-in-out infinite;
+}
+
+.animate-pr-fog {
+  animation: pr-fog-wisp ease-in-out infinite;
+}
+
+@keyframes pr-combo-pop {
+  0% {
+    transform: scale(0.72) translate3d(0, 6px, 0);
+    opacity: 0.4;
+  }
+  55% {
+    transform: scale(1.16) translate3d(0, -2px, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.animate-pr-combo-pop {
+  animation: pr-combo-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pr-cs-kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0.8%, 0.4%, 0);
+  }
+}
+
+.animate-pr-cs-kenburns {
+  animation: pr-cs-kenburns 14s ease-in-out infinite alternate;
+}
+
+@keyframes pr-cs-ember {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(14px, -95px, 0) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-pr-cs-ember {
+  animation: pr-cs-ember 3.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-title-pan,
+  .animate-subtle-float,
+  .animate-pr-spray,
+  .animate-pr-magic,
+  .animate-pr-fog,
+  .animate-pr-combo-pop,
+  .animate-pr-cs-kenburns,
+  .animate-pr-cs-ember {
+    animation: none !important;
+  }
+}
+
+.pr-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.pr-scroll::-webkit-scrollbar-track {
+  background: #09080D;
+}
+.pr-scroll::-webkit-scrollbar-thumb {
+  background: #493477;
+  border-radius: 3px;
+}
+.pr-scroll::-webkit-scrollbar-thumb:hover {
+  background: #711E36;
+}

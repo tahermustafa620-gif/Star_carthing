@@ -1,0 +1,6 @@
+{
+  "name": "PIRATE REBORN — الوريث الأخير",
+  "description": "لعبة منصات وقتال 16-بت بطابع الفانتازيا المظلمة: روك، الوريث الأخير لمملكة أسترافال المفقودة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
